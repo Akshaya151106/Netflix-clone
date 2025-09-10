@@ -1,46 +1,33 @@
-// functional component
-const MyButton = ({ label = "Click Me", fun }) => {
-  return (
-    <button onClick={() => fun(label)}>
-      {label}
-    </button>
-  );
-};
-
-const Card = ({ childComp }) => {
-  return (
-    <div 
-        style=
-        {{ backgroundColor: "lightblue", 
-        border: "1px solid black", 
-        color:"white",
-        padding: "10px",}}
-        >
-      <h1>Child component</h1>
-      {childComp}
-    </div>
-  );
-};
-
+import { Link } from "react-router-dom";
 export default function Header({ name, age, fun }) {
+
   return (
-    <div>
-      <h1>Name: {name} | Age: {age}</h1>
+    <div className=" bg-gray-900 px-3 py-1">
+      <div className="flex items-center justify-between">
+        {/* Logo Col */}
+        <div className="">
+          <h1 className="text-red-500 text-[35px] font-bold ">Netflix</h1>
+        </div>
+        {/* Language Col */}
+        <div >
+          <select  className="text-white border border-white text-sm
+            rounded-sm flex-right px-2 mr-3">
+            <option>English</option>
+            <option>Hindi</option>
+          </select>
+           <Link to="/">
+              <button className="bg-red-500 text-white rounded-sm px-3">
+                Sign In
+              </button>
+          </Link>
+          <Link to="/dashboard">
+              <button className="bg-red-500 text-white rounded-sm px-3 ml-3">
+                Dashboard
+              </button>
+          </Link>
+        </div>
 
-      <Card childComp={
-        <>
-            <MyButton label="Submit" fun={fun} />
-        </>
-      }/>
-
-      <div class="mx-auto flex max-w-sm items-center gap-x-4 rounded-xl bg-white p-6 shadow-lg outline outline-black/5 dark:bg-slate-800 dark:shadow-none dark:-outline-offset-1 dark:outline-white/10">
-  <img class="size-12 shrink-0" src="/img/logo.svg" alt="ChitChat Logo" />
-  <div>
-    <div class="text-xl font-medium text-black dark:text-white">ChitChat</div>
-    <p class="text-gray-500 dark:text-gray-400">You have a new message!</p>
-  </div>
-</div>
-      <MyButton fun={fun} /> 
+      </div>
     </div>
   );
 }
